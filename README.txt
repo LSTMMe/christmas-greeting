@@ -1,0 +1,1 @@
+圣诞有你 · 网页版\n\n将你已有的 MP3 复制到 assets/christmas-knot.mp3（文件名必须一致）。\n用浏览器打开 index.html 可预览；音乐需访客主动点击播放。\n发布时将全部文件上传到 GitHub 仓库根目录，并启用 GitHub Pages。公开传播歌曲前请确认具有网页播放/传播授权。\n
