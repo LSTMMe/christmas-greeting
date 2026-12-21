@@ -113,7 +113,7 @@ try{
  const palette=[["#f5d08a","#f5c85b","#ffb84a"],["#ffb3ce","#ff94b8","#e45b9c"],["#8ae2ff","#6cd6ff","#4aa9ed"],["#ffe29b","#f4c36d","#e8a94e"]];
  let theme=1;
  const rand=(a,b)=>a+Math.random()*(b-a);
- const particles=Array.from({length:mobile?900:1450},(_,i)=>{
+ const particles=Array.from({length:mobile?3600:5600},(_,i)=>{
   const u=Math.random(),a=rand(0,Math.PI*2),r=Math.sqrt(Math.random());
   return {u,a,r,phase:rand(0,Math.PI*2),size:rand(.65,1.8),tw:rand(.5,1.5)};
  });
@@ -124,15 +124,15 @@ try{
  new ResizeObserver(resize).observe(mount);resize();
  function project(x,y,z){const cy=Math.cos(rot),sy=Math.sin(rot),cx=Math.cos(tilt),sx=Math.sin(tilt);const xx=x*cy-z*sy,zz=x*sy+z*cy,yy=y*cx-zz*sx,depth=zz*cx+y*sx;const focal=Math.min(w,h)*.72*zoom,dist=5.4-depth;return{x:w*.5+xx*focal/dist,y:h*.55-yy*focal/dist,scale:focal/dist};}
  function treePoint(p,t){
-  const u=p.u,ang=p.a+t*.035,rad=(.13+u*1.48)*Math.sqrt(p.r),y=-1.72+u*3.65;
-  return [Math.cos(ang)*rad,y,Math.sin(ang)*rad];
+  const u=p.u,ang=p.a+t*.018,rad=(.055+(1-u)*1.62)*Math.sqrt(p.r),tier=.82+.18*Math.sin(u*34),y=-1.72+u*3.65;
+  return [Math.cos(ang)*rad*tier,y,Math.sin(ang)*rad*tier];
  }
  function heartPoint(p,t){const a=p.a,r=Math.sqrt(p.r),x=16*Math.pow(Math.sin(a),3),y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);return [x*.075*r,y*.075*r+.05,Math.sin(a*2+t*.25)*.12];}
  function galaxyPoint(p,t){const a=p.a+t*.17+p.u*7.5,r=.16+p.u*1.45;return [Math.cos(a)*r,Math.sin(a*1.3)*.38,Math.sin(a)*r];}
  function giftPoint(p,t){const a=p.a,side=Math.floor(p.u*4),v=p.r*1.05-.52;let x=0,z=0,y=(p.u-.5)*1.15;if(side===0){x=-.62;z=v;}else if(side===1){x=.62;z=v;}else if(side===2){x=v;z=-.62;}else{x=v;z=.62;}if(p.u>.88){x=Math.cos(a)*.28;y=.64+Math.sin(a)*.2;z=Math.sin(a)*.28;}return[x,y,z];}
  function target(p,t){if(shape===1)return heartPoint(p,t);if(shape===2)return galaxyPoint(p,t);if(shape===3)return giftPoint(p,t);return treePoint(p,t);}
  function mixPoint(a,b,k){return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
- function introPoint(p,t,elapsed){const gift=giftPoint(p,t),spiralA=p.a+p.u*Math.PI*12,spiralR=.06+p.u*.92,spiral=[Math.cos(spiralA)*spiralR,-1.72+p.u*3.45,Math.sin(spiralA)*spiralR],tree=treePoint(p,t);if(elapsed<2)return gift;if(elapsed<4.25)return mixPoint(gift,spiral,Math.min(1,(elapsed-2)/2.25));if(elapsed<7.2)return mixPoint(spiral,tree,Math.min(1,(elapsed-4.25)/2.95));return tree;}
+ function introPoint(p,t,elapsed){const gift=[(p.r-.5)*.62,-1.48+(p.u-.5)*.34,(Math.sin(p.a)*.5)],spiralA=p.a+p.u*Math.PI*16+t*.08,spiralR=.08+(1-p.u)*1.35,spiral=[Math.cos(spiralA)*spiralR,-1.72+p.u*3.65,Math.sin(spiralA)*spiralR],tree=treePoint(p,t);if(elapsed<1.6)return gift;if(elapsed<4.6)return mixPoint(gift,spiral,Math.min(1,(elapsed-1.6)/3));if(elapsed<8.2)return mixPoint(spiral,tree,Math.min(1,(elapsed-4.6)/3.6));return tree;}
  function burst(nx,ny){const colors=palette[theme];for(let i=0;i<(mobile?42:66);i++){const a=Math.random()*Math.PI*2,v=rand(35,145);fireworks.push({x:nx*w,y:ny*h,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.65,1.25),age:0,color:colors[i%colors.length],r:rand(1,2.2)});}}
  function draw(now){
   if(!canvas.isConnected)return;
@@ -141,21 +141,21 @@ try{
   for(const st of stars){const a=.28+.55*(.5+.5*Math.sin(time*1.4+st.p));ctx.fillStyle="rgba(230,240,255,"+a+")";ctx.beginPath();ctx.arc(st.x*w,st.y*h,st.r,0,Math.PI*2);ctx.fill();}
   for(const fl of snow){fl.y+=fl.v*(reduced?0:.0018);fl.x+=Math.sin(time+fl.y*9)*.00012;if(fl.y>1.03){fl.y=-.03;fl.x=Math.random();}ctx.fillStyle="rgba(240,247,255,.52)";ctx.beginPath();ctx.arc(fl.x*w,fl.y*h,fl.r,0,Math.PI*2);ctx.fill();}
   const colors=palette[theme],gold=colors[0],pts=[],introElapsed=(now-introStart)*.001;
-  for(const p of particles){const a=introElapsed<7.2?introPoint(p,time,introElapsed):target(p,time);const q=project(a[0],a[1],a[2]);pts.push({q,p});}
+  for(const p of particles){const a=introElapsed<8.2?introPoint(p,time,introElapsed):target(p,time);const q=project(a[0],a[1],a[2]);pts.push({q,p});}
   for(const item of pts){const {q,p}=item;const tw=.55+.45*Math.sin(time*2*p.tw+p.phase),size=Math.max(.45,p.size*q.scale/95);ctx.fillStyle=p.u>.88?"rgba(255,241,248,"+(tw*.95)+")":(shape===1?"rgba(255,174,208,"+(tw*.78)+")":shape===2?"rgba(125,206,255,"+(tw*.8)+")":"rgba(255,166,207,"+(tw*.86)+")");ctx.beginPath();ctx.arc(q.x,q.y,size,0,Math.PI*2);ctx.fill();if(p.u>.94){ctx.shadowBlur=10;ctx.shadowColor=gold;ctx.fill();ctx.shadowBlur=0;}}
   // A clear glowing star above the particle tree.
   const star=project(0,2.08,0),sr=Math.max(7,Math.min(15,Math.min(w,h)*.027));ctx.save();ctx.translate(star.x,star.y);ctx.rotate(Math.sin(time*.7)*.08);ctx.shadowBlur=26;ctx.shadowColor="#ff8fc2";ctx.fillStyle="#ffd5e8";ctx.beginPath();ctx.moveTo(0,sr*.82);ctx.bezierCurveTo(-sr*1.65,-sr*.15,-sr*.92,-sr*1.45,0,-sr*.48);ctx.bezierCurveTo(sr*.92,-sr*1.45,sr*1.65,-sr*.15,0,sr*.82);ctx.fill();ctx.restore();
   // Presents at the foot of the tree remain clickable.
-  if(shape===0){for(let i=0;i<3;i++){const q=project((i-1)*.78,-1.72,.5),sz=20+(i===1?0:4);ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle=["#a92f43","#d2a957","#e7dfc7"][i];ctx.shadowBlur=13;ctx.shadowColor=gold;ctx.fillRect(-sz/2,-sz/2,sz,sz*.72);ctx.fillStyle=gold;ctx.fillRect(-2,-sz/2,4,sz*.72);ctx.fillRect(-sz/2,-sz*.13,sz,3);ctx.restore();}}
+  if(shape===0){for(let i=0;i<3;i++){const savedRot=rot,savedTilt=tilt;rot=0;tilt=0;const q=project((i-1)*.78,-1.72,.5);rot=savedRot;tilt=savedTilt;const sz=20+(i===1?0:4);ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle=["#a92f43","#d2a957","#e7dfc7"][i];ctx.shadowBlur=13;ctx.shadowColor=gold;ctx.fillRect(-sz/2,-sz/2,sz,sz*.72);ctx.fillStyle=gold;ctx.fillRect(-2,-sz/2,4,sz*.72);ctx.fillRect(-sz/2,-sz*.13,sz,3);ctx.restore();}}
   for(let i=fireworks.length-1;i>=0;i--){const f=fireworks[i];f.age+=.016;if(f.age>f.life){fireworks.splice(i,1);continue;}f.x+=f.vx*.016;f.y+=f.vy*.016;f.vy+=48*.016;ctx.globalAlpha=1-f.age/f.life;ctx.fillStyle=f.color;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
-  if(!drag&&shape===0)rot+=.0007;
+  if(!drag&&shape===0)rot+=.00025;
   requestAnimationFrame(draw);
  }
  requestAnimationFrame(draw);
  canvas.addEventListener("pointerdown",e=>{drag=true;moved=0;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
  canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);rot+=dx*.009;tilt=Math.max(-.3,Math.min(.35,tilt+dy*.003));lastX=e.clientX;lastY=e.clientY;});
- canvas.addEventListener("pointerup",e=>{drag=false;if(moved>8)return;if((performance.now()-introStart)<7200)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(shape===0&&y>.68&&y<.94&&x>.19&&x<.81){openGift();return;}burst(x,y);});
- canvas.addEventListener("dblclick",e=>{e.preventDefault();if((performance.now()-introStart)<7200)return;shape=(shape+1)%4;toast(["星尘圣诞树","爱心星云","旋转星河","星光礼盒"][shape]);});
+ canvas.addEventListener("pointerup",e=>{drag=false;if(moved>8)return;if((performance.now()-introStart)<8200)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(shape===0&&y>.68&&y<.94&&x>.19&&x<.81){openGift();return;}burst(x,y);});
+ canvas.addEventListener("dblclick",e=>{e.preventDefault();if((performance.now()-introStart)<8200)return;shape=(shape+1)%4;toast(["星尘圣诞树","爱心星云","旋转星河","星光礼盒"][shape]);});
  canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom-e.deltaY*.001));},{passive:false});
  // Four color themes reuse the existing theme buttons.
  $("dk")?.querySelectorAll("[data-t]").forEach(btn=>btn.addEventListener("click",()=>{theme=Number(btn.dataset.t);}));
