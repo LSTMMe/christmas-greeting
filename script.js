@@ -1,4 +1,3 @@
-import * as THREE from "three";
 const $ = id => document.getElementById(id);
 const wishes = [
  "愿这个圣诞节，温暖与快乐常伴你左右。愿你所遇皆美好，所行皆坦途。",
@@ -114,7 +113,7 @@ try{
  const palette=[["#f5d08a","#f5c85b","#ffb84a"],["#ffb3ce","#ff94b8","#e45b9c"],["#8ae2ff","#6cd6ff","#4aa9ed"],["#ffe29b","#f4c36d","#e8a94e"]];
  let theme=0;
  const rand=(a,b)=>a+Math.random()*(b-a);
- const particles=Array.from({length:mobile?1150:1900},(_,i)=>{
+ const particles=Array.from({length:mobile?900:1450},(_,i)=>{
   const u=Math.random(),a=rand(0,Math.PI*2),r=Math.sqrt(Math.random());
   return {u,a,r,phase:rand(0,Math.PI*2),size:rand(.65,1.8),tw:rand(.5,1.5)};
  });
@@ -141,7 +140,6 @@ try{
   for(const fl of snow){fl.y+=fl.v*(reduced?0:.0018);fl.x+=Math.sin(time+fl.y*9)*.00012;if(fl.y>1.03){fl.y=-.03;fl.x=Math.random();}ctx.fillStyle="rgba(240,247,255,.52)";ctx.beginPath();ctx.arc(fl.x*w,fl.y*h,fl.r,0,Math.PI*2);ctx.fill();}
   const colors=palette[theme],gold=colors[0],pts=[];
   for(const p of particles){const a=target(p,time),b=shape===0?treePoint(p,time):treePoint(p,time),mix=shape===0?0:0;const q=project(a[0],a[1],a[2]);pts.push({q,p});}
-  pts.sort((a,b)=>a.q.scale-b.q.scale);
   for(const item of pts){const {q,p}=item;const tw=.55+.45*Math.sin(time*2*p.tw+p.phase),size=Math.max(.45,p.size*q.scale/95);ctx.fillStyle=p.u>.88?"rgba(255,241,194,"+(tw*.92)+")":(shape===1?"rgba(255,174,208,"+(tw*.78)+")":shape===2?"rgba(125,206,255,"+(tw*.8)+")":"rgba(245,208,138,"+(tw*.82)+")");ctx.beginPath();ctx.arc(q.x,q.y,size,0,Math.PI*2);ctx.fill();if(p.u>.94){ctx.shadowBlur=10;ctx.shadowColor=gold;ctx.fill();ctx.shadowBlur=0;}}
   // A clear glowing star above the particle tree.
   const star=project(0,2.08,0),sr=Math.max(7,Math.min(15,Math.min(w,h)*.027));ctx.save();ctx.translate(star.x,star.y);ctx.rotate(time*.18);ctx.shadowBlur=24;ctx.shadowColor=gold;ctx.fillStyle="#fff5cf";ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?sr*.42:sr;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();ctx.restore();
