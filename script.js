@@ -11,6 +11,40 @@ const giftWishes=["送你一份平安，愿你每天都顺顺利利！","送你�
 let lastWish=-1;
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1900);}
 $("newWish").addEventListener("click",()=>{let n;do{n=Math.floor(Math.random()*wishes.length)}while(n===lastWish);lastWish=n;$("wish").textContent=wishes[n];toast("✨ 新的祝福已送达");});
+
+// Private wish jar: wishes stay in this browser on this device.
+const WISH_STORAGE_KEY="christmas-greeting-wishes-v1";
+let savedWishes=[];
+try{const parsed=JSON.parse(localStorage.getItem(WISH_STORAGE_KEY)||"[]");if(Array.isArray(parsed))savedWishes=parsed.filter(x=>x&&typeof x.text==="string").slice(0,50);}catch(e){savedWishes=[];}
+function renderWishes(){
+ const list=$("wishList");list.replaceChildren();
+ $("emptyWishes").hidden=savedWishes.length>0;
+ $("clearWishes").hidden=savedWishes.length===0;
+ savedWishes.forEach(item=>{
+  const li=document.createElement("li");
+  const content=document.createElement("span");content.textContent="✧ "+item.text;li.appendChild(content);
+  const time=document.createElement("time");time.textContent=item.date||"";li.appendChild(time);
+  list.appendChild(li);
+ });
+}
+$("wishInput").addEventListener("input",()=>{$("wishCount").textContent=String($("wishInput").value.length);});
+$("wishForm").addEventListener("submit",e=>{
+ e.preventDefault();const input=$("wishInput");const value=input.value.trim();
+ if(!value){toast("先写下你的愿望吧 ✨");return;}
+ savedWishes.unshift({text:value,date:new Date().toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"})});
+ savedWishes=savedWishes.slice(0,50);
+ try{localStorage.setItem(WISH_STORAGE_KEY,JSON.stringify(savedWishes));}
+ catch(err){toast("设备暂时无法保存，请检查浏览器存储设置");return;}
+ input.value="";$("wishCount").textContent="0";renderWishes();toast("🌟 愿望已收进你的心愿瓶！");
+});
+$("clearWishes").addEventListener("click",()=>{
+ if(!savedWishes.length)return;
+ if(!confirm("确定清空这台设备上保存的所有愿望吗？"))return;
+ savedWishes=[];try{localStorage.removeItem(WISH_STORAGE_KEY);}catch(e){}
+ renderWishes();toast("心愿瓶已经清空");
+});
+renderWishes();
+
 function openGift(){$("giftText").textContent=giftWishes[Math.floor(Math.random()*giftWishes.length)];$("modal").classList.add("show");$("modal").setAttribute("aria-hidden","false");}
 function closeGift(){$("modal").classList.remove("show");$("modal").setAttribute("aria-hidden","true");}
 $("close").addEventListener("click",closeGift);$("accept").addEventListener("click",()=>{closeGift();toast("♥ 愿这份祝福一直陪伴你");});$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeGift();});
