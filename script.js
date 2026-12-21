@@ -81,7 +81,7 @@ $("close").addEventListener("click",closeGift);$("accept").addEventListener("cli
 // 圣诞音乐播放列表：把音乐文件放进 assets 文件夹，并使用下面对应的文件名即可。
 // 已有歌曲：christmas-knot.m4a；预留歌曲：christmas-2.mp3、christmas-3.mp3、christmas-4.mp3、christmas-5.mp3。
 const playlist=[
- {title:"圣诞结",src:"assets/christmas-knot.m4a"},
+ {title:"暧昧",src:"assets/christmas-knot.m4a"},
  {title:"第二首圣诞音乐",src:"assets/christmas-2.mp3"},
  {title:"第三首圣诞音乐",src:"assets/christmas-3.mp3"},
  {title:"第四首圣诞音乐",src:"assets/christmas-4.mp3"},
