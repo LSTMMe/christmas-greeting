@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark}
-body{margin:0;min-height:100vh;color:#fff1d8;background:radial-gradient(ellipse at 50% 25%,#18523b 0%,#09291f 53%,#061510 100%);font-family:Georgia,"Songti SC",serif;overflow-x:hidden}
+body{margin:0;min-height:100vh;color:#fff1d8;background:radial-gradient(ellipse at 50% 20%,#10284b 0%,#071326 55%,#020510 100%);font-family:Georgia,"Songti SC",serif;overflow-x:hidden}
 .page{width:min(94%,620px);margin:auto;padding:34px 0 25px;position:relative;z-index:1}
 .site-credit{text-align:center;color:#cbb98e;font:10px Arial,sans-serif;letter-spacing:2px;opacity:.78;margin:-18px 0 18px}
 header{text-align:center}
@@ -8,8 +8,8 @@ header small,footer small,.card>small,.modal small{letter-spacing:4px;color:#dfc
 h1{font-size:clamp(40px,10vw,58px);letter-spacing:8px;color:#f2d99e;font-weight:500;margin:16px 0 8px;text-shadow:0 0 28px #e7bd6750}
 header p{font-size:13px;color:#c5d6c8;letter-spacing:2px}
 .scene-wrap{position:relative;margin:10px auto 18px;width:100%;max-width:580px}
-#scene3d{height:465px;width:100%;position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 58%,#174a35aa,transparent 66%);touch-action:none}
-#scene3d canvas{display:block;width:100%;height:100%;outline:none}
+#scene3d{height:465px;width:100%;position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 58%,#17365aaa,transparent 68%);touch-action:none}
+#scene3d canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none}
 #scene-error{padding:16px;text-align:center;color:#ffd7a0}
 .scene-hint{text-align:center;color:#cbb98e;font:11px Arial,sans-serif;letter-spacing:1px;padding:9px 0 0}
 .card{border:1px solid #d8bd7a77;background:#ffffff10;border-radius:18px;padding:24px 20px;text-align:center;backdrop-filter:blur(10px)}
@@ -91,3 +91,7 @@ footer small{display:block;margin-top:10px;color:#82988a}
 .santa-card>span{color:#dfc184;font:9px Arial,sans-serif;letter-spacing:2px}
 @keyframes santa-pop{0%{transform:translateY(22px) scale(.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.santa-welcome,.santa-card,.santa-emoji{transition:none;animation:none}}
+
+/* Star-dust scene styling */
+#scene3d{background:radial-gradient(ellipse at 50% 54%,rgba(22,52,91,.32),rgba(2,5,16,.12) 68%,transparent 100%)}
+#scene3d .particle-scene{z-index:1}
