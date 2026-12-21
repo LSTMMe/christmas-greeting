@@ -93,5 +93,5 @@ footer small{display:block;margin-top:10px;color:#82988a}
 @media(prefers-reduced-motion:reduce){.santa-welcome,.santa-card,.santa-emoji{transition:none;animation:none}}
 
 /* Star-dust scene styling */
-#scene3d{background:radial-gradient(ellipse at 50% 54%,rgba(22,52,91,.32),rgba(2,5,16,.12) 68%,transparent 100%)}
+#scene3d{background:radial-gradient(ellipse at 50% 54%,rgba(111,35,78,.30),rgba(18,5,20,.22) 58%,rgba(2,5,16,.08) 100%)}
 #scene3d .particle-scene{z-index:1}
