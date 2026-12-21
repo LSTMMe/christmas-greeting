@@ -10,6 +10,19 @@ const wishes = [
 const giftWishes=["送你一份平安，愿你每天都顺顺利利！","送你一份快乐，愿你的生活充满惊喜！","送你一份温暖，愿这个冬天不再寒冷！","送你一份好运，愿所有美好如期而至！"];
 let lastWish=-1;
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),1900);}
+function showSanta(){
+ const panel=$("santaWelcome");if(!panel)return;
+ clearTimeout(showSanta.timer);panel.hidden=false;
+ requestAnimationFrame(()=>panel.classList.add("show"));
+ showSanta.timer=setTimeout(hideSanta,5200);
+}
+function hideSanta(){
+ const panel=$("santaWelcome");if(!panel)return;
+ panel.classList.remove("show");clearTimeout(showSanta.timer);
+ setTimeout(()=>{panel.hidden=true;},280);
+}
+$("closeSanta")?.addEventListener("click",hideSanta);
+$("santaWelcome")?.addEventListener("click",e=>{if(e.target===$("santaWelcome"))hideSanta();});
 $("newWish").addEventListener("click",()=>{let n;do{n=Math.floor(Math.random()*wishes.length)}while(n===lastWish);lastWish=n;$("wish").textContent=wishes[n];toast("✨ 新的祝福已送达");});
 
 // Private wish jar: wishes stay in this browser on this device.
@@ -51,6 +64,7 @@ $("wishForm").addEventListener("submit",e=>{
  if(savedTo==="local")toast("🌟 愿望已保存到这台设备！");
  else if(savedTo==="session")toast("🌟 愿望已暂存；关闭此标签页后可能无法保留");
  else toast("愿望已显示，但浏览器禁止了本地保存");
+ showSanta();
 });
 $("clearWishes").addEventListener("click",()=>{
  if(!savedWishes.length)return;
