@@ -31,6 +31,29 @@
       <button class="outline" id="newWish">换一句祝福 ↗</button>
     </section>
 
+
+    <section class="wish-box" aria-labelledby="wishTitle">
+      <div class="wish-heading">
+        <small>✧ MAKE A WISH ✧</small>
+        <h2 id="wishTitle">把心愿交给圣诞星星</h2>
+        <p>写下一个愿望，让这个冬天多一点期待。</p>
+      </div>
+      <form id="wishForm" class="wish-form">
+        <label class="sr-only" for="wishInput">写下你的圣诞愿望</label>
+        <textarea id="wishInput" maxlength="200" rows="3" placeholder="今年圣诞节，我希望……" required></textarea>
+        <div class="wish-form-bottom">
+          <small><span id="wishCount">0</span>/200 · 仅保存在当前设备</small>
+          <button class="solid" type="submit">许下愿望 ✨</button>
+        </div>
+      </form>
+      <div class="wish-list-head">
+        <b>我的心愿瓶</b>
+        <button id="clearWishes" class="quiet" type="button">清空</button>
+      </div>
+      <p id="emptyWishes" class="empty-wishes">还没有愿望，写下第一个吧。🌟</p>
+      <ul id="wishList" class="wish-list" aria-live="polite"></ul>
+    </section>
+
     <section class="music">
       <span id="disc">♫</span>
       <div class="music-info">
