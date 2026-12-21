@@ -14,8 +14,21 @@ $("newWish").addEventListener("click",()=>{let n;do{n=Math.floor(Math.random()*w
 
 // Private wish jar: wishes stay in this browser on this device.
 const WISH_STORAGE_KEY="christmas-greeting-wishes-v1";
+const WISH_SESSION_KEY="christmas-greeting-wishes-session-v1";
+let wishStorage="local";
 let savedWishes=[];
-try{const parsed=JSON.parse(localStorage.getItem(WISH_STORAGE_KEY)||"[]");if(Array.isArray(parsed))savedWishes=parsed.filter(x=>x&&typeof x.text==="string").slice(0,50);}catch(e){savedWishes=[];}
+function readWishStorage(){
+ try{const raw=localStorage.getItem(WISH_STORAGE_KEY);if(raw!==null){wishStorage="local";return raw;}}catch(e){}
+ try{const raw=sessionStorage.getItem(WISH_SESSION_KEY);if(raw!==null){wishStorage="session";return raw;}}catch(e){}
+ wishStorage="memory";return "[]";
+}
+function persistWishes(){
+ const data=JSON.stringify(savedWishes);
+ try{localStorage.setItem(WISH_STORAGE_KEY,data);wishStorage="local";return "local";}catch(e){}
+ try{sessionStorage.setItem(WISH_SESSION_KEY,data);wishStorage="session";return "session";}catch(e){}
+ wishStorage="memory";return "memory";
+}
+try{const parsed=JSON.parse(readWishStorage());if(Array.isArray(parsed))savedWishes=parsed.filter(x=>x&&typeof x.text==="string").slice(0,50);}catch(e){savedWishes=[];}
 function renderWishes(){
  const list=$("wishList");list.replaceChildren();
  $("emptyWishes").hidden=savedWishes.length>0;
@@ -33,14 +46,16 @@ $("wishForm").addEventListener("submit",e=>{
  if(!value){toast("先写下你的愿望吧 ✨");return;}
  savedWishes.unshift({text:value,date:new Date().toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"})});
  savedWishes=savedWishes.slice(0,50);
- try{localStorage.setItem(WISH_STORAGE_KEY,JSON.stringify(savedWishes));}
- catch(err){toast("设备暂时无法保存，请检查浏览器存储设置");return;}
- input.value="";$("wishCount").textContent="0";renderWishes();toast("🌟 愿望已收进你的心愿瓶！");
+ const savedTo=persistWishes();
+ input.value="";$("wishCount").textContent="0";renderWishes();
+ if(savedTo==="local")toast("🌟 愿望已保存到这台设备！");
+ else if(savedTo==="session")toast("🌟 愿望已暂存；关闭此标签页后可能无法保留");
+ else toast("愿望已显示，但浏览器禁止了本地保存");
 });
 $("clearWishes").addEventListener("click",()=>{
  if(!savedWishes.length)return;
  if(!confirm("确定清空这台设备上保存的所有愿望吗？"))return;
- savedWishes=[];try{localStorage.removeItem(WISH_STORAGE_KEY);}catch(e){}
+ savedWishes=[];try{localStorage.removeItem(WISH_STORAGE_KEY);}catch(e){}try{sessionStorage.removeItem(WISH_SESSION_KEY);}catch(e){}
  renderWishes();toast("心愿瓶已经清空");
 });
 renderWishes();
