@@ -68,3 +68,10 @@ footer small{display:block;margin-top:10px;color:#82988a}
 .wish-list li{padding:12px 13px;border:1px solid #d9bd7c44;border-radius:12px;background:#061b1466;color:#f4e7c9;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .wish-list li time{display:block;margin-top:5px;color:#aebfae;font:10px Arial,sans-serif}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Mobile spacing for the wish jar */
+@media(max-width:430px){
+  .wish-box{margin-left:6px;margin-right:6px;padding:20px 15px}
+  .wish-form textarea{width:100%;max-width:100%;box-sizing:border-box}
+  .wish-form-bottom{flex-wrap:wrap}
+}
