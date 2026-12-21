@@ -47,3 +47,24 @@ footer small{display:block;margin-top:10px;color:#82988a}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:430px){.page{padding-top:27px}#scene3d{height:420px}.music{gap:8px;padding:11px}.music-controls{gap:3px}.music-controls button{width:29px;height:29px}#toggle{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Personal Christmas wish jar */
+.wish-box{margin:18px 0;padding:23px 20px;border:1px solid #d8bd7a77;border-radius:18px;background:linear-gradient(145deg,#ffffff12,#ffffff06);backdrop-filter:blur(10px)}
+.wish-heading{text-align:center}
+.wish-heading>small{letter-spacing:4px;color:#dfc184;font:10px Arial,sans-serif}
+.wish-heading h2{margin:12px 0 7px;color:#f2d99e;font-size:22px;font-weight:500}
+.wish-heading p{margin:0 0 18px;color:#c5d6c8;font-size:12px;line-height:1.8}
+.wish-form textarea{display:block;width:100%;resize:vertical;min-height:82px;padding:13px 14px;border:1px solid #d9bd7c66;border-radius:12px;outline:none;background:#061b14aa;color:#fff1d8;font:14px/1.7 Georgia,"Songti SC",serif}
+.wish-form textarea:focus{border-color:#e6ca86;box-shadow:0 0 0 2px #d9bd7c22}
+.wish-form textarea::placeholder{color:#9eae9f}
+.wish-form-bottom,.wish-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wish-form-bottom{margin-top:10px}
+.wish-form-bottom small{color:#aebfae;font:10px Arial,sans-serif}
+.wish-form-bottom .solid{padding:10px 17px;font-size:12px}
+.wish-list-head{margin-top:21px;padding-top:15px;border-top:1px solid #ffffff20;color:#f0d99e;font-size:13px}
+.wish-list-head .quiet{font-size:11px}
+.empty-wishes{text-align:center;color:#aebfae;font-size:12px;padding:12px 0 3px}
+.wish-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}
+.wish-list li{padding:12px 13px;border:1px solid #d9bd7c44;border-radius:12px;background:#061b1466;color:#f4e7c9;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.wish-list li time{display:block;margin-top:5px;color:#aebfae;font:10px Arial,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
