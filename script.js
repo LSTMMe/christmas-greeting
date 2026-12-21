@@ -78,8 +78,15 @@ function openGift(){$("giftText").textContent=giftWishes[Math.floor(Math.random(
 function closeGift(){$("modal").classList.remove("show");$("modal").setAttribute("aria-hidden","true");}
 $("close").addEventListener("click",closeGift);$("accept").addEventListener("click",()=>{closeGift();toast("♥ 愿这份祝福一直陪伴你");});$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeGift();});
 
-// 只播放 assets 文件夹中由站长自行添加的音乐。
-const playlist=[{title:"圣诞结",src:"assets/christmas-knot.m4a"}];
+// 圣诞音乐播放列表：把音乐文件放进 assets 文件夹，并使用下面对应的文件名即可。
+// 已有歌曲：christmas-knot.m4a；预留歌曲：christmas-2.mp3、christmas-3.mp3、christmas-4.mp3、christmas-5.mp3。
+const playlist=[
+ {title:"圣诞结",src:"assets/christmas-knot.m4a"},
+ {title:"第二首圣诞音乐",src:"assets/christmas-2.mp3"},
+ {title:"第三首圣诞音乐",src:"assets/christmas-3.mp3"},
+ {title:"第四首圣诞音乐",src:"assets/christmas-4.mp3"},
+ {title:"第五首圣诞音乐",src:"assets/christmas-5.mp3"}
+];
 let trackIndex=0;const audio=new Audio();audio.loop=false;audio.preload="metadata";
 function fmt(v){if(!Number.isFinite(v))return "0:00";return `${Math.floor(v/60)}:${String(Math.floor(v%60)).padStart(2,"0")}`;}
 function loadTrack(i,autoplay=false){trackIndex=(i+playlist.length)%playlist.length;audio.src=playlist[trackIndex].src;$("trackName").textContent=playlist[trackIndex].title;$("seek").value=0;$("currentTime").textContent="0:00";$("duration").textContent="0:00";if(autoplay)playMusic();}
@@ -93,7 +100,7 @@ audio.addEventListener("loadedmetadata",()=>$("duration").textContent=fmt(audio.
 audio.addEventListener("timeupdate",()=>{if(audio.duration){$("seek").value=Math.round(audio.currentTime/audio.duration*1000);$("currentTime").textContent=fmt(audio.currentTime);}});
 $("seek").addEventListener("input",()=>{if(audio.duration)audio.currentTime=Number($("seek").value)/1000*audio.duration;});
 audio.addEventListener("ended",()=>loadTrack(trackIndex+1,true));
-audio.addEventListener("error",()=>{$("musicStatus").textContent="音乐文件未找到，请检查 assets 文件夹";});
+audio.addEventListener("error",()=>{$("musicStatus").textContent="歌曲文件未添加：请把对应文件放进 assets 文件夹";});
 loadTrack(0);window.addEventListener("load",()=>playMusic());
 
 // Three.js scene
