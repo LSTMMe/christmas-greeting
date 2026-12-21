@@ -75,3 +75,18 @@ footer small{display:block;margin-top:10px;color:#82988a}
   .wish-form textarea{width:100%;max-width:100%;box-sizing:border-box}
   .wish-form-bottom{flex-wrap:wrap}
 }
+
+
+/* Santa surprise after a wish is submitted */
+.santa-welcome{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:#020b08d9;opacity:0;transition:opacity .25s ease}
+.santa-welcome[hidden]{display:none}
+.santa-welcome.show{opacity:1}
+.santa-card{position:relative;width:min(100%,360px);padding:28px 22px 25px;text-align:center;border:1px solid #e4c982;border-radius:22px;background:radial-gradient(ellipse at top,#285b40,#092319 72%);box-shadow:0 18px 70px #0009;transform:translateY(14px) scale(.97);transition:transform .3s ease}
+.santa-welcome.show .santa-card{transform:translateY(0) scale(1)}
+.santa-close{position:absolute;right:12px;top:8px;border:0;background:none;color:#ead7a8;font-size:27px}
+.santa-emoji{font-size:76px;line-height:1.2;filter:drop-shadow(0 5px 12px #0006);animation:santa-pop .65s cubic-bezier(.2,1.5,.5,1) both}
+.santa-card h2{margin:10px 0;color:#f2d99e;font-size:23px;font-weight:500}
+.santa-card p{margin:0 auto 18px;max-width:280px;color:#f1e5c9;font-size:14px;line-height:1.9}
+.santa-card>span{color:#dfc184;font:9px Arial,sans-serif;letter-spacing:2px}
+@keyframes santa-pop{0%{transform:translateY(22px) scale(.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.santa-welcome,.santa-card,.santa-emoji{transition:none;animation:none}}
