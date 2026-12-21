@@ -1,1 +1,83 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b17"><title>圣诞有你 · Merry Christmas</title><link rel="stylesheet" href="style.css"></head><body><div id="snow"></div><main class="page"><header><small>A LITTLE CHRISTMAS MAGIC</small><h1>圣诞有你</h1><p>愿冬日的美好，与你不期而遇</p></header><section class="scene"><button id="treeButton" aria-label="点击圣诞树"><b class="star">✦</b><div class="tree"><i></i><i></i><i></i><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span></div></button><div class="gifts"><button data-gift>🎁</button><button data-gift>🎁</button><button data-gift>🎁</button></div><small>轻触圣诞树，或打开一份礼物</small></section><section class="card"><small>✧ CHRISTMAS WISH ✧</small><p id="wish">愿这个圣诞节，温暖与快乐常伴你左右。愿你所遇皆美好，所行皆坦途。</p><button class="outline" id="newWish">换一句祝福 ↗</button></section><section class="music"><span id="disc">♫</span><div><b>冬日限定旋律</b><small>让熟悉的歌声陪你度过圣诞</small></div><button id="toggle">▶</button><audio id="audio" loop src="assets/christmas-knot.m4a"></audio></section><footer>愿所有美好，如期而至。<small>MERRY CHRISTMAS · 2026</small></footer></main><div class="modal" id="modal"><div><button id="close" class="close">×</button><div class="big">🎁</div><small>A GIFT FOR YOU</small><h2>一份圣诞惊喜</h2><p id="giftText"></p><button id="accept" class="solid">收下这份祝福 ♥</button></div></div><div id="toast"></div><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#061a16">
+  <title>圣诞有你 · 3D Christmas</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">✦ A LITTLE CHRISTMAS MAGIC ✦</div>
+      <h1>圣诞有你</h1>
+      <p>愿冬日的美好，与你不期而遇</p>
+    </header>
+
+    <section class="stage-wrap" aria-label="可互动的3D圣诞场景">
+      <div class="stage-glow"></div>
+      <div id="scene3d"></div>
+      <div class="scene-tip">✧ 拖动旋转 · 双指缩放 · 点击礼物开启惊喜 ✧</div>
+      <div id="scene-error" class="scene-error" hidden>3D 场景暂时无法加载，请检查网络后刷新页面。</div>
+    </section>
+
+    <section class="wish-card">
+      <div class="section-label">✧ CHRISTMAS WISH ✧</div>
+      <p id="wish">愿这个圣诞节，温暖与快乐常伴你左右。愿你所遇皆美好，所行皆坦途。</p>
+      <button class="gold-button" id="newWish">换一句祝福 <span>↗</span></button>
+    </section>
+
+    <section class="music-card">
+      <div class="record" id="disc">♫</div>
+      <div class="music-main">
+        <div class="music-heading">圣诞音乐盒</div>
+        <div class="track-name" id="trackName">圣诞结</div>
+        <div class="progress-row">
+          <span id="currentTime">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="音乐进度">
+          <span id="duration">0:00</span>
+        </div>
+        <div class="music-controls">
+          <button id="prevTrack" aria-label="上一首" title="上一首">|◀</button>
+          <button id="toggle" class="play-button" aria-label="播放或暂停">▶</button>
+          <button id="nextTrack" aria-label="下一首" title="下一首">▶|</button>
+        </div>
+      </div>
+      <div id="musicStatus" class="music-status">正在准备音乐…</div>
+    </section>
+
+    <footer>愿所有美好，如期而至。<small>MERRY CHRISTMAS · 2026</small></footer>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button id="close" class="close" aria-label="关闭">×</button>
+      <div class="gift-icon">🎁</div>
+      <div class="section-label">A GIFT FOR YOU</div>
+      <h2>一份圣诞惊喜</h2>
+      <p id="giftText"></p>
+      <button id="accept" class="gold-button">收下这份祝福 ♥</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="audioGate" class="audio-gate" hidden>
+    <div class="audio-gate-card">
+      <div class="gate-icon">♫</div>
+      <h2>为你播放圣诞音乐</h2>
+      <p>浏览器可能会限制自动播放，轻触按钮即可开启音乐。</p>
+      <button id="startMusic" class="gold-button">开启圣诞音乐</button>
+      <button id="enterSilent" class="text-button">暂时静音进入</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
