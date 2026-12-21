@@ -38,8 +38,10 @@ const mount=$("scene3d");
 try{
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x071b15,.035);
  const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,3.15,11.8);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;mount.appendChild(renderer.domElement);
+ const isMobile=matchMedia("(max-width: 700px)").matches;
+ const renderer=new THREE.WebGLRenderer({antialias:!isMobile,alpha:true,powerPreference:"high-performance"});
+ // Mobile devices render fewer physical pixels to reduce GPU load while keeping layout size unchanged.
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.2:1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;mount.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xd8edff,0x17301e,2.1));
  const key=new THREE.DirectionalLight(0xffe5b5,3.2);key.position.set(-4,8,6);scene.add(key);
  const warm=new THREE.PointLight(0xffc66e,30,18);warm.position.set(3,4,4);scene.add(warm);
@@ -76,7 +78,7 @@ try{
  function makeGift(x,z,s,n){const g=new THREE.Group();g.position.set(x,-.56,z);g.userData.gift=true;const body=new THREE.Mesh(new THREE.BoxGeometry(s,s*.72,s*.72),giftMats[n]);g.add(body);const lid=new THREE.Mesh(new THREE.BoxGeometry(s*1.07,s*.16,s*.78),giftMats[n]);lid.position.y=s*.43;g.add(lid);const v=new THREE.Mesh(new THREE.BoxGeometry(s*.12,s*.9,s*.8),ribbon);g.add(v);const h=new THREE.Mesh(new THREE.BoxGeometry(s*1.08,s*.9,s*.12),ribbon);g.add(h);const bow=new THREE.Mesh(new THREE.TorusGeometry(s*.15,s*.035,8,20),ribbon);bow.position.y=s*.58;g.add(bow);const bow2=bow.clone();bow2.rotation.y=Math.PI/2;g.add(bow2);gifts.add(g);giftTargets.push(g);}
  makeGift(-1.45,2.15,.78,0);makeGift(0,2.5,.68,1);makeGift(1.45,2.1,.83,2);
  // Snow particles.
- const count=480,pos=new Float32Array(count*3),speed=[];for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=Math.random()*9-1;pos[i*3+2]=(Math.random()-.5)*10;speed.push(.3+Math.random()*.7);}
+ const count=isMobile?220:360,pos=new Float32Array(count*3),speed=[];for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=Math.random()*9-1;pos[i*3+2]=(Math.random()-.5)*10;speed.push(.3+Math.random()*.7);}
  const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.04,transparent:true,opacity:.72,depthWrite:false})));
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let drag=false,moved=false,lastX=0,lastY=0,rotY=0,rotX=0,zoom=11.8;
  renderer.domElement.addEventListener("pointerdown",e=>{drag=true;moved=false;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
@@ -87,8 +89,9 @@ try{
  renderer.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(9.2,Math.min(15,zoom+(pinch-d)*.018));pinch=d;}},{passive:true});
  function resize(){const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
  new ResizeObserver(resize).observe(mount);resize();const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();tree.rotation.y=rotY+Math.sin(t*.18)*.025;tree.rotation.x=rotX;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,1.75,0);star.rotation.y=Math.sin(t*.8)*.12;starGlow.intensity=17+Math.sin(t*2)*3;const p=snowGeo.attributes.position.array;for(let i=0;i<count;i++){p[i*3+1]-=speed[i]*.016;p[i*3]+=.003*Math.sin(t+i);if(p[i*3+1]<-1){p[i*3+1]=8;p[i*3]=(Math.random()-.5)*13;}}snowGeo.attributes.position.needsUpdate=true;renderer.render(scene,camera);}
+ function animate(){if(document.hidden)return;requestAnimationFrame(animate);const t=clock.getElapsedTime();tree.rotation.y=rotY+Math.sin(t*.18)*.025;tree.rotation.x=rotX;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,1.75,0);star.rotation.y=Math.sin(t*.8)*.12;starGlow.intensity=17+Math.sin(t*2)*3;const p=snowGeo.attributes.position.array;for(let i=0;i<count;i++){p[i*3+1]-=speed[i]*.016;p[i*3]+=.003*Math.sin(t+i);if(p[i*3+1]<-1){p[i*3+1]=8;p[i*3]=(Math.random()-.5)*13;}}snowGeo.attributes.position.needsUpdate=true;renderer.render(scene,camera);}
  animate();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){clock.start();animate();}});
 }catch(err){console.error("3D scene failed:",err);$("scene-error").hidden=false;}
 
 // Decorative CSS snowfall and autoplay attempt.
